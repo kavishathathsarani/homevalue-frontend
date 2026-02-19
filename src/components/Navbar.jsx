@@ -5,8 +5,8 @@ const Navbar = () => {
     <nav className="bg-white shadow-md fixed w-full top-0 z-50">
       <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-red-700 text-2xl font-bold">🏠</span>
-          <h1 className="text-xl font-bold text-red-800">HomeValue</h1>
+          <img src="/logo.png" alt="Logo" className="h-5.5 w-auto object-contain" />
+          <h1 className="text-2xl font-bold text-red-900 tracking-tight leading-none">HomeValue</h1>
         </div>
         <ul className="flex gap-8 text-gray-700 font-medium">
           <li><a href="/" className="hover:text-red-700">Home</a></li>
