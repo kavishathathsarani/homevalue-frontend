@@ -3,6 +3,9 @@ import axios from "axios";
 import { HiHome } from "react-icons/hi";
 import { FiUser, FiMail, FiLock, FiEye, FiEyeOff } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
+
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 const SignUp = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -32,7 +35,7 @@ const handleSubmit = async (e) => {
 
   try {
     const res = await axios.post(
-      "http://localhost:5001/api/auth/signup",
+      `${API_BASE_URL}/api/auth/signup`,
       {
         fullName: formData.fullName,
         username: formData.username,

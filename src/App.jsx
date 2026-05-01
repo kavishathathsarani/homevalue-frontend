@@ -5,11 +5,11 @@ import HomePage from "./pages/HomePage";
 import PredictPage from "./pages/PredictPage";
 import SignIn from "./components/Login";
 import SignUp from "./components/SignUp";
+import ChangePassword from "./components/ChangePassword";
 import About from "./pages/About";
 import Trends from "./pages/Trends";
-import PredictionsPage from "./pages/dashboard/PredictionsPage";
-import UsersPage from "./pages/dashboard/UsersPage";
-import ReportsPage from "./pages/dashboard/ReportsPage";
+import UserProfilePage from "./pages/UserProfilePage";
+
 
 
 
@@ -21,13 +21,12 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/predict" element={<PredictPage />} />
+        <Route path="/profile" element={<UserProfilePage />} />
         <Route path="/login" element={<SignIn />} />
         <Route path="/signup" element={<SignUp />} />
+        <Route path="/change-password" element={<ChangePassword />} />
         <Route path="/about" element={<About />} />
         <Route path="/trends" element={<Trends />} />
-        <Route path="/dashboard" element={<UsersPage />} />
-        <Route path="/predictDashboard" element={<PredictionsPage/>} />
-        <Route path="/reports" element={<ReportsPage/>} />
       </Routes>
 
     </Router>

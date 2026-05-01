@@ -3,10 +3,14 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { HiHome } from "react-icons/hi";
 import { FiUser, FiLock, FiEye, FiEyeOff } from "react-icons/fi";
+import { useAuth } from "../context/AuthContext";
+
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const SignIn = () => {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
+  const auth = useAuth();
 
   const [formData, setFormData] = useState({
     username: "",
@@ -25,18 +29,19 @@ const SignIn = () => {
 
     try {
       const res = await axios.post(
-        "http://localhost:5001/api/auth/signin",
+        `${API_BASE_URL}/api/auth/signin`,
         formData
       );
 
       const user = res.data.data.user;
+      const token = res.data.data.token;
 
-      // Store user in localStorage
-      localStorage.setItem("user", JSON.stringify(user));
+      auth?.login(user, token);
 
-      // Redirect based on role
-      if (user.roles === "admin") {
-        navigate("/dashboard");
+      if (user.requiresPasswordChange) {
+        navigate("/change-password");
+      } else if (user.roles === "admin") {
+        window.location.href = `http://localhost:5176/?token=${token}`;
       } else {
         navigate("/");
       }
