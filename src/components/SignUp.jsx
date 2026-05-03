@@ -4,7 +4,7 @@ import { HiHome } from "react-icons/hi";
 import { FiUser, FiMail, FiLock, FiEye, FiEyeOff } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 const SignUp = () => {
   const [showPassword, setShowPassword] = useState(false);

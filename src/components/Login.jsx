@@ -5,7 +5,7 @@ import { HiHome } from "react-icons/hi";
 import { FiUser, FiLock, FiEye, FiEyeOff } from "react-icons/fi";
 import { useAuth } from "../context/AuthContext";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 const SignIn = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -41,7 +41,7 @@ const SignIn = () => {
       if (user.requiresPasswordChange) {
         navigate("/change-password");
       } else if (user.roles === "admin") {
-        window.location.href = `http://localhost:5176/?token=${token}`;
+        window.location.href = `http://localhost:5174/?token=${token}`;
       } else {
         navigate("/");
       }

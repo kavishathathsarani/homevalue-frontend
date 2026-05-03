@@ -4,7 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import Layout from "../layout/Layout";
 import { FiUser, FiMail, FiPhone, FiMapPin, FiTrendingUp } from "react-icons/fi";
 
-const BACKEND_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const BACKEND_URL = import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 export default function UserProfilePage() {
   const { user, token } = useAuth() || {};

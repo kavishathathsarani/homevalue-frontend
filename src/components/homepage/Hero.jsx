@@ -1,7 +1,9 @@
 import React from "react";
 import Features from "./Features";
+import { useAuth } from "../../context/AuthContext";
 
 const Hero = () => {
+    const { user } = useAuth() || {};
   return (
     <>
       <section
@@ -31,11 +33,15 @@ const Hero = () => {
           </p>
         </div>
 
-        <div className="relative z-10">
-          <button className="bg-[#800000] px-12 py-4 text-xl rounded-md hover:bg-red-900 transition-colors font-bold text-white shadow-2xl cursor-pointer">
-            Start Prediction
-          </button>
-        </div>
+        {user && (
+          <div className="relative z-10">
+            <a href="/predict">
+              <button className="bg-[#800000] px-12 py-4 text-xl rounded-md hover:bg-red-900 transition-colors font-bold text-white shadow-2xl cursor-pointer">
+                Start Prediction
+              </button>
+            </a>
+          </div>
+        )}
       </section>
 
       <Features />

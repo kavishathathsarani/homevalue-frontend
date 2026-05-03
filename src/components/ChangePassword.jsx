@@ -3,14 +3,16 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { HiHome } from "react-icons/hi";
 import { FiLock, FiEye, FiEyeOff } from "react-icons/fi";
+import { useAuth } from "../context/AuthContext";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5001";
 
 const ChangePassword = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const auth = useAuth();
 
   const [formData, setFormData] = useState({
     newPassword: "",
@@ -61,13 +63,19 @@ const ChangePassword = () => {
         }
       );
 
-      const user = JSON.parse(localStorage.getItem("user"));
-      user.requiresPasswordChange = false;
-      localStorage.setItem("user", JSON.stringify(user));
+      const updatedUser = res.data?.data?.user;
+      const newToken = res.data?.data?.token;
+
+      if (updatedUser && newToken && auth?.login) {
+        auth.login(updatedUser, newToken);
+      } else if (updatedUser && newToken) {
+        localStorage.setItem("user", JSON.stringify(updatedUser));
+        localStorage.setItem("token", newToken);
+      }
 
       alert("Password changed successfully!");
 
-      const userRole = user.roles;
+      const userRole = updatedUser?.roles || JSON.parse(localStorage.getItem("user") || "{}").roles;
       if (userRole === "admin") {
         window.location.href = "http://localhost:5174/";
       } else {

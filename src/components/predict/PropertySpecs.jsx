@@ -3,7 +3,7 @@ import { useAuth } from "../../context/AuthContext";
 import jsPDF from "jspdf";
 
 const API_URL = "http://localhost:8000/predict";
-const BACKEND_URL = import.meta.env.VITE_API_URL || "http://localhost:5000"; 
+const BACKEND_URL = import.meta.env.VITE_API_URL || "http://localhost:5001"; 
 
 
 const PROPERTY_TYPES = ["Apartment", "House", "Villa"];

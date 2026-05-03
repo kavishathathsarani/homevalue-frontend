@@ -7,8 +7,14 @@ const Navbar = () => {
     <nav className="bg-white shadow-md fixed w-full top-0 z-50">
       <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-red-700 text-2xl font-bold">🏠</span>
-          <h1 className="text-xl font-bold text-red-800">HomeValue</h1>
+          <div className="relative z-10">
+          <img 
+            src="/logo.png" 
+            alt="Logo" 
+            className="w-12 h-12 object-contain" 
+          />
+          </div>
+          <h1 className="text-[3rem] leading-none font-bold text-red-800">HomeValue</h1>
         </div>
         {(() => {
           const { user } = useAuth() || {};
@@ -17,7 +23,7 @@ const Navbar = () => {
               <li><a href="/" className="hover:text-red-700">Home</a></li>
               <li><a href="/about" className="hover:text-red-700">About</a></li>
               {user && <li><a href="/predict" className="hover:text-red-700">Predict</a></li>}
-              <li><a href="/trends" className="hover:text-red-700">Trends</a></li>
+             
             </ul>
           )
         })()}

@@ -7,7 +7,7 @@ import SignIn from "./components/Login";
 import SignUp from "./components/SignUp";
 import ChangePassword from "./components/ChangePassword";
 import About from "./pages/About";
-import Trends from "./pages/Trends";
+
 import UserProfilePage from "./pages/UserProfilePage";
 
 
@@ -26,7 +26,7 @@ function App() {
         <Route path="/signup" element={<SignUp />} />
         <Route path="/change-password" element={<ChangePassword />} />
         <Route path="/about" element={<About />} />
-        <Route path="/trends" element={<Trends />} />
+
       </Routes>
 
     </Router>
